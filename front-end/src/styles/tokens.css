@@ -1,0 +1,1042 @@
+:root {
+  /* Core Cockpit Palette */
+  --cockpit-void: #06090f;
+  --instrument-slate: #0e141f;
+  --instrument-recess: #090d16;
+  --hairline-bezel: #1e293b;
+  --hairline-subtle: #141d2b;
+  --primary-readout: #f8fafc;
+  --secondary-readout: #94a3b8;
+  --muted-label: #64748b;
+  --telemetry-cyan: #38bdf8;
+  --telemetry-cyan-dim: rgba(56, 189, 248, 0.16);
+
+  /* ISO Automotive Telltale Colors */
+  --iso-emerald: #22c55e;
+  --iso-emerald-bg: rgba(34, 197, 94, 0.14);
+  --iso-amber: #f59e0b;
+  --iso-amber-bg: rgba(245, 158, 11, 0.14);
+  --iso-crimson: #ef4444;
+  --iso-crimson-bg: rgba(239, 68, 68, 0.16);
+
+  /* Typography */
+  --font-sans: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--cockpit-void);
+  color: var(--primary-readout);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--telemetry-cyan);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* App Shell */
+.hmi-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 22px 22px;
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Header Meta Strip */
+.hmi-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--secondary-readout);
+}
+
+.hmi-meta-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--primary-readout);
+  letter-spacing: 0.01em;
+}
+
+.hmi-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--telemetry-cyan);
+}
+
+.hmi-status-dot.connected {
+  background: var(--iso-emerald);
+}
+
+.hmi-status-dot.error {
+  background: var(--iso-crimson);
+}
+
+.hmi-meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.meta-btn {
+  background: var(--instrument-slate);
+  border: 1px solid var(--hairline-bezel);
+  color: var(--primary-readout);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.meta-btn:hover {
+  border-color: var(--telemetry-cyan);
+}
+
+.meta-btn.active {
+  background: var(--telemetry-cyan-dim);
+  border-color: var(--telemetry-cyan);
+  color: var(--telemetry-cyan);
+}
+
+/* Seamless Cockpit Instrument Cluster */
+.cluster-bezel {
+  background: var(--instrument-slate);
+  border: 1px solid var(--hairline-bezel);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Telltale Bar */
+.telltale-bar {
+  display: grid;
+  grid-template-columns: 92px 1fr 92px;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--instrument-recess);
+  border-bottom: 1px solid var(--hairline-bezel);
+}
+
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  color: #243247;
+  transition: color 70ms linear;
+}
+
+.turn-indicator.lit {
+  color: var(--iso-emerald);
+  filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.55));
+}
+
+.telltale-bank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.telltale-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 48px;
+  border-radius: 8px;
+  color: #253349;
+  position: relative;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.telltale-item.amber {
+  color: var(--iso-amber);
+  background: var(--iso-amber-bg);
+}
+
+.telltale-item.critical {
+  color: var(--iso-crimson);
+  background: var(--iso-crimson-bg);
+}
+
+.telltale-item.dim-flash {
+  opacity: 0.35;
+}
+
+/* Full-width Priority Alert Banner */
+.alert-banner {
+  min-height: 50px;
+  padding: 10px 22px;
+  background: #0a101a;
+  border-bottom: 1px solid var(--hairline-bezel);
+  display: flex;
+  align-items: center;
+}
+
+.alert-banner.critical {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 68, 68, 0.2) 0%,
+    rgba(14, 20, 31, 0.96) 75%
+  );
+  border-bottom-color: rgba(239, 68, 68, 0.65);
+  animation: critical-pulse 1.5s ease-in-out infinite;
+}
+
+.alert-banner.warning {
+  background: linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.16) 0%,
+    rgba(14, 20, 31, 0.96) 75%
+  );
+  border-bottom-color: rgba(245, 158, 11, 0.55);
+}
+
+.alert-banner.info {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.14) 0%,
+    rgba(14, 20, 31, 0.96) 75%
+  );
+  border-bottom-color: rgba(56, 189, 248, 0.45);
+}
+
+@keyframes critical-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 -1px 0 0 rgba(239, 68, 68, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 -2px 0 0 rgba(239, 68, 68, 0.95);
+  }
+}
+
+.alert-banner-active {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.alert-banner-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alert-priority-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+
+.alert-banner.critical .alert-priority-pill,
+.alert-banner.critical .alert-title-group {
+  color: #fca5a5;
+}
+
+.alert-banner.warning .alert-priority-pill,
+.alert-banner.warning .alert-title-group {
+  color: #fcd34d;
+}
+
+.alert-banner.info .alert-priority-pill,
+.alert-banner.info .alert-title-group {
+  color: #7dd3fc;
+}
+
+.alert-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.alert-banner-detail {
+  font-size: 0.86rem;
+  color: var(--primary-readout);
+}
+
+.alert-lock-note {
+  font-size: 0.76rem;
+  color: #fca5a5;
+}
+
+.alert-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-action-btn {
+  background: rgba(248, 250, 252, 0.08);
+  border: 1px solid var(--hairline-bezel);
+  color: var(--primary-readout);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.alert-action-btn:hover {
+  border-color: var(--primary-readout);
+}
+
+.alert-calm {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--secondary-readout);
+  font-size: 0.86rem;
+}
+
+.calm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-readout);
+  font-weight: 500;
+}
+
+/* Main 2-Zone Cockpit Grid */
+.cluster-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.48fr;
+  min-height: 460px;
+}
+
+.cluster-zone {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.cluster-zone + .cluster-zone {
+  border-left: 1px solid var(--hairline-bezel);
+}
+
+.zone-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--secondary-readout);
+  margin-bottom: 10px;
+}
+
+/* Left Zone: Powertrain */
+.rpm-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0 8px;
+}
+
+.rpm-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  overflow: visible;
+}
+
+.secondary-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline-subtle);
+}
+
+.meter-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.meter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--secondary-readout);
+  font-weight: 500;
+}
+
+.meter-label.warning {
+  color: var(--iso-amber);
+}
+
+.meter-label.critical {
+  color: var(--iso-crimson);
+}
+
+/* 6-Block Fuel Gauge */
+.fuel-block-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fuel-blocks-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fuel-block {
+  height: 16px;
+  border-radius: 3px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.fuel-block.lit {
+  background: var(--telemetry-cyan);
+  border-color: #7dd3fc;
+}
+
+.fuel-block.warning {
+  background: var(--iso-amber);
+  border-color: #fcd34d;
+}
+
+.fuel-block.critical {
+  background: var(--iso-crimson);
+  border-color: #fca5a5;
+}
+
+.meter-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--muted-label);
+}
+
+/* Numeric-only Color-Coded Tiles: Coolant Temp & Battery */
+.numeric-readout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.numeric-tile {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.numeric-tile.warning {
+  border-color: rgba(245, 158, 11, 0.72);
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.numeric-tile.critical {
+  border-color: rgba(239, 68, 68, 0.85);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.numeric-tile-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--secondary-readout);
+}
+
+.numeric-tile.warning .numeric-tile-label {
+  color: #fcd34d;
+}
+
+.numeric-tile.critical .numeric-tile-label {
+  color: #fca5a5;
+}
+
+.numeric-tile-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--primary-readout);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.numeric-tile.warning .numeric-tile-value {
+  color: var(--iso-amber);
+}
+
+.numeric-tile.critical .numeric-tile-value {
+  color: var(--iso-crimson);
+}
+
+.numeric-tile-unit {
+  font-size: 0.92rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Right Merged Zone: Speed + TPMS + Gear/EPB */
+.drive-tpms-zone {
+  background: radial-gradient(
+    ellipse 75% 42% at 50% 8%,
+    rgba(56, 189, 248, 0.06),
+    transparent 70%
+  );
+  gap: 16px;
+}
+
+.speed-hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-subtle);
+}
+
+.speed-arc-svg {
+  width: 100%;
+  max-width: 340px;
+  height: 52px;
+  margin-top: -8px;
+  overflow: visible;
+}
+
+.speed-readout-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.speed-number {
+  font-size: clamp(3.8rem, 5.8vw, 5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  color: var(--primary-readout);
+}
+
+.speed-unit {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--secondary-readout);
+}
+
+/* TPMS Sub-section */
+.tpms-section {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: center;
+}
+
+.tpms-heading {
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tpms-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tpms-status-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  color: var(--secondary-readout);
+}
+
+.tpms-status-badge.warning {
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.55);
+  background: var(--iso-amber-bg);
+}
+
+.tpms-status-badge.critical {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.65);
+  background: var(--iso-crimson-bg);
+}
+
+.tpms-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.door-status-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--hairline-bezel);
+}
+
+.door-status-pill.ok {
+  color: #86efac;
+  background: var(--iso-emerald-bg);
+  border-color: rgba(34, 197, 94, 0.45);
+}
+
+.door-status-pill.warning {
+  color: #fcd34d;
+  background: var(--iso-amber-bg);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.door-status-pill.critical {
+  color: #fca5a5;
+  background: var(--iso-crimson-bg);
+  border-color: rgba(239, 68, 68, 0.65);
+}
+
+.unit-toggle {
+  display: inline-flex;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.unit-toggle button {
+  background: transparent;
+  border: none;
+  color: var(--muted-label);
+  padding: 3px 9px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unit-toggle button.active {
+  background: var(--telemetry-cyan-dim);
+  color: var(--telemetry-cyan);
+}
+
+.tpms-stage {
+  display: grid;
+  grid-template-columns: 1fr 216px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.tpms-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 272px;
+}
+
+.tpms-readout {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tpms-readout.align-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.tpms-readout.warning {
+  border-color: rgba(245, 158, 11, 0.7);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.tpms-readout.critical {
+  border-color: rgba(239, 68, 68, 0.85);
+  background: rgba(239, 68, 68, 0.14);
+}
+
+.tpms-pos {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--secondary-readout);
+}
+
+.tpms-val {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary-readout);
+}
+
+.tpms-readout.warning .tpms-val {
+  color: var(--iso-amber);
+}
+
+.tpms-readout.critical .tpms-val {
+  color: var(--iso-crimson);
+}
+
+.tpms-unit-sub {
+  font-size: 0.72rem;
+  color: var(--muted-label);
+}
+
+.chassis-svg {
+  width: 100%;
+  height: 336px;
+  display: block;
+}
+
+/* Gear & Parking Brake Strip (Bottom of Drive/TPMS Zone) */
+.drive-control-strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  border-radius: 10px;
+}
+
+.gear-rail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gear-pill {
+  width: 40px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--muted-label);
+  background: transparent;
+  border: 1px solid transparent;
+  transition: all 140ms ease;
+}
+
+.gear-pill.active {
+  color: var(--primary-readout);
+  background: rgba(248, 250, 252, 0.1);
+  border-color: rgba(248, 250, 252, 0.35);
+}
+
+.gear-pill.active.gear-D {
+  color: var(--telemetry-cyan);
+  background: var(--telemetry-cyan-dim);
+  border-color: var(--telemetry-cyan);
+}
+
+.gear-pill.active.gear-R {
+  color: var(--iso-amber);
+  background: var(--iso-amber-bg);
+  border-color: var(--iso-amber);
+}
+
+.epb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--hairline-bezel);
+  color: var(--secondary-readout);
+  background: transparent;
+}
+
+.epb-badge.engaged {
+  color: var(--iso-crimson);
+  background: var(--iso-crimson-bg);
+  border-color: rgba(239, 68, 68, 0.55);
+}
+
+/* Collapsible Simulator Drawer */
+.sim-drawer {
+  background: var(--instrument-slate);
+  border: 1px solid var(--hairline-bezel);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sim-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 18px;
+  background: var(--instrument-recess);
+  border: none;
+  color: var(--primary-readout);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sim-header-meta {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--secondary-readout);
+}
+
+.sim-body {
+  padding: 16px 18px 18px;
+  border-top: 1px solid var(--hairline-bezel);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preset-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.preset-chip {
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-bezel);
+  color: var(--primary-readout);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.preset-chip:hover {
+  border-color: var(--telemetry-cyan);
+  background: var(--telemetry-cyan-dim);
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sim-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--instrument-recess);
+  border: 1px solid var(--hairline-subtle);
+}
+
+.sim-group-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--secondary-readout);
+}
+
+.sim-slider-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--primary-readout);
+}
+
+.sim-slider-field input[type='range'] {
+  width: 100%;
+  accent-color: var(--telemetry-cyan);
+  cursor: pointer;
+}
+
+.sim-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sim-toggle-btn {
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline-bezel);
+  background: var(--instrument-slate);
+  color: var(--secondary-readout);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.sim-toggle-btn.active {
+  border-color: var(--telemetry-cyan);
+  background: var(--telemetry-cyan-dim);
+  color: var(--primary-readout);
+}
+
+.sim-toggle-btn.active-amber {
+  border-color: var(--iso-amber);
+  background: var(--iso-amber-bg);
+  color: #fcd34d;
+}
+
+.sim-toggle-btn.active-crimson {
+  border-color: var(--iso-crimson);
+  background: var(--iso-crimson-bg);
+  color: #fca5a5;
+}
+
+.sim-toggle-btn.active-emerald {
+  border-color: var(--iso-emerald);
+  background: var(--iso-emerald-bg);
+  color: #86efac;
+}
+
+.gear-btn-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1060px) {
+  .cluster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cluster-zone + .cluster-zone {
+    border-left: none;
+    border-top: 1px solid var(--hairline-bezel);
+  }
+
+  .drive-tpms-zone {
+    order: -1;
+    border-top: none !important;
+    border-bottom: 1px solid var(--hairline-bezel);
+  }
+
+  .sim-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hmi-shell {
+    padding: 12px;
+  }
+
+  .telltale-bar {
+    grid-template-columns: 44px 1fr 44px;
+    padding: 10px 12px;
+  }
+
+  .telltale-bank {
+    gap: 8px;
+  }
+
+  .tpms-stage {
+    grid-template-columns: 1fr 148px 1fr;
+    gap: 8px;
+  }
+
+  .chassis-svg {
+    height: 236px;
+  }
+
+  .tpms-col {
+    height: 204px;
+  }
+
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-banner.critical {
+    animation: none;
+  }
+
+  .fuel-block,
+  .turn-indicator {
+    transition: none;
+  }
+}

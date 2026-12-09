@@ -1,0 +1,15 @@
+<RCC>
+    <qresource>
+        <file>qtquickcontrols2.conf</file>
+        <file>content/App.qml</file>
+        <file>content/components/AlertBanner.qml</file>
+        <file>content/components/DriveTPMSZone.qml</file>
+        <file>content/components/IsoIcon.qml</file>
+        <file>content/components/PowertrainZone.qml</file>
+        <file>content/components/TelltaleBar.qml</file>
+        <file>imports/HmiTelemetry/qmldir</file>
+        <file>imports/HmiTelemetry/TelemetryStore.qml</file>
+        <file>imports/HmiTheme/qmldir</file>
+        <file>imports/HmiTheme/Theme.qml</file>
+    </qresource>
+</RCC>

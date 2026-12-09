@@ -1,0 +1,2 @@
+module HmiTelemetry
+singleton TelemetryStore 1.0 TelemetryStore.qml

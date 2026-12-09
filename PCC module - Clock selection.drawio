@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram id="pcc-module-clocks" name="PCC module - Clock selection">
+    <mxGraphModel grid="0" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1450" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="module-outline" parent="1" vertex="1" style="shape=rectangle;rounded=0;fillColor=#FFFFFF;strokeColor=#222222;strokeWidth=8;connectable=0;movable=0;" value="">
+          <mxGeometry x="549" y="72" width="588" height="1302" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" vertex="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=60;fillColor=none;strokeColor=none;fontStyle=1;" value="PCC module">
+          <mxGeometry x="549" y="84" width="588" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="clock-gate" parent="1" vertex="1" style="shape=rectangle;rounded=0;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;fontFamily=Arial;fontSize=33;fontColor=#1B1B1B;fillColor=#FFFFFF;strokeColor=#4A4A4A;strokeWidth=5;" value="Clock gate enable">
+          <mxGeometry x="693" y="225" width="285" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="bus-clock-in" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=none;entryX=0;entryY=0.5;entryPerimeter=0;" target="clock-gate">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="174" y="258" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bus-clock-out" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;exitX=1;exitY=0.5;exitPerimeter=0;" source="clock-gate">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1407" y="258" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gate-select" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=3.9;startArrow=none;endArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;" source="clock-gate">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="835.5" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bus-clock-label" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="BUS_CLK">
+          <mxGeometry x="144" y="189" width="285" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bus-clock-output-label" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="to module">
+          <mxGeometry x="1185" y="189" width="240" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="cgc-register" parent="1" vertex="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=39;fillColor=none;strokeColor=none;" value="PCC_&lt;module&gt;[CGC]">
+          <mxGeometry x="618" y="327" width="435" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="cgc-note" parent="1" vertex="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=31.5;fillColor=none;strokeColor=none;" value="(where 1b = clock enabled)">
+          <mxGeometry x="591" y="378" width="489" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="clock-source-mux" parent="1" vertex="1" style="shape=stencil(pVTBcoMgEP0aj+24LBA92/ScmX4BNaRhguAgJunfFwebRDvVdrjxlgePt7tshlV3FK3MSG5EIzN8yQjZVVXAtbb16amzvauH7abXXrVaXqULlBC4RDItIjxGSNiIRdfK2sfgWTgl3rWMO5139iQvau/HM8ocpVN+2MVthlVtjQlnlTXdLRAOCWX85J15nscbryOO6HNEz4CMszIG26DQSB8e/0jNyOuKAiwqEJojJAnAsgWktOSJCssWKGUb5CkKsFIGxnIsijSFZQ+cAXBMUlipw4ZBiWkeVupQhF4tkprV9r7t/UQE5sUOzURoisiuepvaeGYUON/MhEoogPxJJyx+/PeDdfLD2d7sI27FMCqGVWPP8tcczm7Wyjxwv+fUSMbyP2wCy/TpQ24z8J5MbTs5c303dVBax6E4o8zzEEJxWuP2Cw==);fillColor=#FFFFFF;strokeColor=#202020;strokeWidth=7.8;" value="">
+          <mxGeometry x="771" y="468" width="144" height="774" as="geometry" />
+        </mxCell>
+        <mxCell id="disabled-clock" parent="1" vertex="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=54;fillColor=none;strokeColor=none;" value="×">
+          <mxGeometry x="663" y="534" width="48" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-0" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;exitX=0.5;exitY=0.590909;exitPerimeter=0;entryX=0;entryY=0.135659;entryPerimeter=0;" source="disabled-clock" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-code-0" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="000">
+          <mxGeometry x="12" y="78" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-1" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.24031;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="654" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-1" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="001">
+          <mxGeometry x="12" y="159" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-1" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="SOSCDIV2_CLK">
+          <mxGeometry x="144" y="582" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-2" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.344961;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="735" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-2" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="010">
+          <mxGeometry x="12" y="240" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-2" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="SIRCDIV2_CLK">
+          <mxGeometry x="144" y="663" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-3" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.445736;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="813" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-3" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="011">
+          <mxGeometry x="12" y="318" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-3" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="FIRCDIV2_CLK">
+          <mxGeometry x="144" y="741" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-4" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.550388;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="894" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-4" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="100">
+          <mxGeometry x="12" y="399" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-4" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="Reserved">
+          <mxGeometry x="144" y="822" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-5" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.651163;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="972" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-5" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="101">
+          <mxGeometry x="12" y="477" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-5" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="Reserved">
+          <mxGeometry x="144" y="900" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-6" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.751938;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="1050" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-6" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="110">
+          <mxGeometry x="12" y="555" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-6" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="SPLLDIV2_CLK">
+          <mxGeometry x="144" y="978" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-input-7" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;entryX=0;entryY=0.856589;entryPerimeter=0;" target="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="90" y="1131" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mux-code-7" parent="clock-source-mux" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=34.5;fillColor=none;strokeColor=none;part=1;connectable=0;" value="111">
+          <mxGeometry x="12" y="636" width="96" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="mux-label-7" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="Reserved">
+          <mxGeometry x="144" y="1059" width="375" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="selected-clock-out" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.95;startArrow=none;endArrow=blockThin;endFill=1;endSize=18;exitX=1;exitY=0.496124;exitPerimeter=0;" source="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1413" y="852" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="functional-clock-output-label" parent="1" vertex="1" style="text;html=0;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="to module">
+          <mxGeometry x="1188" y="783" width="240" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="pcs-select" parent="1" edge="1" style="edgeStyle=none;noEdgeStyle=1;rounded=0;html=0;strokeColor=#222222;strokeWidth=4.05;startArrow=none;endArrow=none;exitX=0.541667;exitY=0.91812;exitPerimeter=0;" source="clock-source-mux">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="849" y="1269" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pcs-register" parent="1" vertex="1" style="text;html=0;align=center;verticalAlign=middle;spacing=0;whiteSpace=nowrap;overflow=visible;fontFamily=Arial;fontColor=#1B1B1B;fontSize=45;fillColor=none;strokeColor=none;" value="PCC_&lt;module&gt;[PCS]">
+          <mxGeometry x="600" y="1263" width="498" height="69" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

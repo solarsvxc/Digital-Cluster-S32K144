@@ -1,0 +1,33 @@
+# Separate cloned learning repository
+S32K144-Board-Learning-Material/
+
+# Unrelated / temporary diagram files
+wing-box-*.drawio
+*.drawio.bkp
+*.bkp
+
+# Node / front-end dependencies and build artifacts
+front-end/node_modules/
+front-end/dist/
+
+# Qt / CMake build outputs
+qt-hmi/build*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# S32K144 firmware & host test build outputs
+s32k144_cluster_rtos/tests/build_arm/
+s32k144_cluster_rtos/tests/build_host/
+*.o
+*.d
+*.elf
+*.map
+*.bin
+*.hex
+*.exe
+
+# OS / temp files
+Thumbs.db
+.DS_Store
+~$*.docx
