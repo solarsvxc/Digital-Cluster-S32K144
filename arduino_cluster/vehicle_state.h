@@ -5,10 +5,9 @@
 #include <stdbool.h>
 #include "app_config.h"
 
-#include "FreeRTOS.h"
-#include "semphr.h"
-#include "event_groups.h"
-#include "queue.h"
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /* Gear positions matching CAN 0x100 Byte 7 [1:0] & TelemetryStore.qml */
 typedef enum
@@ -36,19 +35,9 @@ typedef enum
 #define OVR_BIT_COOLANT             ( 1U << 7U )
 #define OVR_BIT_FUEL                ( 1U << 8U )
 
-/* CAN RX Raw Frame item queued from FlexCAN0 ISR to CanRxTask (16 bytes) */
+/* Shared Vehicle Telemetry & Diagnostic State */
 typedef struct
 {
-    uint32_t id;
-    uint8_t  dlc;
-    uint8_t  reserved[3];
-    uint8_t  data[8];
-} CanFrame_t;
-
-/* Shared Vehicle Telemetry & Diagnostic State protected by g_stateMutex */
-typedef struct
-{
-    /* Analog / Powertrain signals */
     uint16_t       speed_x10;           /* 0..2400 (0.1 km/h)          */
     uint16_t       rpm;                 /* 0..8000 RPM                 */
     int16_t        coolant_temp_c;      /* 50..130 degC                */
@@ -56,7 +45,6 @@ typedef struct
     uint8_t        battery_x10;         /* 100..155 (0.1 V, def 138)   */
     GearPosition_t gear;                /* P, R, N, D                  */
 
-    /* Body & Telltale digital signals */
     bool           turn_left;
     bool           turn_right;
     bool           hazard_light;
@@ -65,56 +53,44 @@ typedef struct
     bool           door_alert;          /* true = door open            */
     uint8_t        doors_mask;          /* bit0=FL..bit3=RR            */
 
-    /* Tire Pressure Monitoring System (0.5 PSI units) */
     uint8_t        tpms_fl_x2;          /* def 66 (33.0 PSI)           */
     uint8_t        tpms_fr_x2;          /* def 66 (33.0 PSI)           */
     uint8_t        tpms_rl_x2;          /* def 64 (32.0 PSI)           */
     uint8_t        tpms_rr_x2;          /* def 64 (32.0 PSI)           */
 
-    /* Local P1 Alert & ACK status */
     uint8_t        alert_mask;          /* 7-bit active P1 faults      */
     uint8_t        ack_mask;            /* 7-bit acknowledged P1       */
     uint8_t        pending_can_ack_req; /* Requested ACK mask via CAN  */
 
-    /* CAN Control, Override & Link Diagnostics */
     uint16_t       override_mask;       /* OVR_BIT_* locked by SET_SIM */
     uint16_t       tx_period_ms;        /* 20..1000 ms (def 50 ms)     */
-    uint32_t       last_rx_tick;        /* Tick of last valid 0x200 RX */
-    bool           can_bus_fault;       /* Set on MB timeout / Bus-Off */
+    uint32_t       last_rx_ms;          /* millis() of last 0x200 RX   */
+    bool           can_bus_fault;       /* Set on MCP2515 TX/Bus fault */
 } VehicleState_t;
 
-/* Global IPC Objects */
-extern SemaphoreHandle_t  g_stateMutex;
-extern EventGroupHandle_t g_alertEvents;
-extern EventGroupHandle_t g_wdogEvents;
-extern QueueHandle_t      g_canRxQueue;
-
-/* Lifecycle & Thread-Safe Accessors */
-bool VehicleState_Init( void );
 void VehicleState_ResetDefaults( VehicleState_t *state );
-bool VehicleState_GetSnapshot( VehicleState_t *outSnap );
-
-/* Scoped Mutators (acquire g_stateMutex internally with STATE_MUTEX_TIMEOUT_MS) */
-bool VehicleState_UpdateAnalog( uint16_t speed_x10,
+void VehicleState_UpdateAnalog( VehicleState_t *state,
+                                uint16_t speed_x10,
                                 uint16_t rpm,
                                 int16_t  coolant_c,
                                 uint8_t  fuel_pct );
+bool VehicleState_UpdateDigital( VehicleState_t *state,
+                                 GearPosition_t gear,
+                                 bool turn_left,
+                                 bool turn_right,
+                                 bool hazard_light,
+                                 bool parking_brake,
+                                 bool seat_belt_alert,
+                                 bool door_alert );
+void VehicleState_UpdateAlerts( VehicleState_t *state, uint8_t alert_mask, uint8_t ack_mask );
+void VehicleState_LatchCanAckRequest( VehicleState_t *state, uint8_t req_mask, uint32_t rx_ms );
+uint8_t VehicleState_ConsumeCanAckRequest( VehicleState_t *state );
+void VehicleState_SetTxPeriod( VehicleState_t *state, uint16_t period_ms, uint32_t rx_ms );
+void VehicleState_ApplySimOverride( VehicleState_t *state, uint8_t field_id, uint16_t value, uint32_t rx_ms );
+void VehicleState_RecordPing( VehicleState_t *state, uint32_t rx_ms );
 
-bool VehicleState_UpdateDigital( GearPosition_t gear,
-                                 bool           turn_left,
-                                 bool           turn_right,
-                                 bool           hazard_light,
-                                 bool           parking_brake,
-                                 bool           seat_belt_alert,
-                                 bool           door_alert );
-
-bool VehicleState_UpdateAlerts( uint8_t alert_mask, uint8_t ack_mask );
-bool VehicleState_LatchCanAckRequest( uint8_t req_mask, uint32_t rx_tick );
-uint8_t VehicleState_ConsumeCanAckRequest( void );
-bool VehicleState_SetTxPeriod( uint16_t period_ms, uint32_t rx_tick );
-bool VehicleState_ApplySimOverride( uint8_t field_id, uint16_t value, uint32_t rx_tick );
-bool VehicleState_RecordPing( uint32_t rx_tick );
-void VehicleState_SetCanBusFault( bool fault );
-bool VehicleState_GetCanBusFault( void );
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* VEHICLE_STATE_H */

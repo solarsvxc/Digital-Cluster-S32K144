@@ -116,13 +116,11 @@ void AlertLogic_ComputePinStates( AlertHwMode_t hw_mode,
     switch( hw_mode )
     {
         case ALERT_HW_UNACKED_ACTIVE:
-            /* Buzzer: 500 ms cycle (0..199 ms ON, 200..499 ms OFF) */
             beep_phase = elapsed_ms % BUZZER_BEEP_PERIOD_MS;
             *out_buzzer_level = ( beep_phase < BUZZER_BEEP_ON_MS )
                                 ? BUZZER_ACTIVE_ON
                                 : BUZZER_ACTIVE_OFF;
 
-            /* Red LED: 4 Hz blink (250 ms full cycle -> 0..124 ms ON, 125..249 ms OFF) */
             blink_phase = elapsed_ms % ( LED_BLINK_4HZ_HALF_MS * 2U );
             *out_red_led_level = ( blink_phase < LED_BLINK_4HZ_HALF_MS )
                                  ? LED_ACTIVE_ON

@@ -1,6 +1,6 @@
-# Triển Khai Qt 6 HMI Lên Raspberry Pi 4 (MCP2515 SocketCAN ↔ S32K144)
+# Triển Khai Qt 6 HMI Lên Raspberry Pi 4 (MCP2515 SocketCAN ↔ Arduino Mega 2560)
 
-Hướng dẫn cấu hình **Raspberry Pi OS Bookworm (64-bit / 32-bit)**, bật giao diện **SocketCAN (`can0`)** cho module **MCP2515**, và biên dịch chạy ứng dụng **Qt 6.4+** với màn hình thực tế.
+Hướng dẫn cấu hình **Raspberry Pi OS Bookworm (64-bit / 32-bit)**, bật giao diện **SocketCAN (`can0`)** cho module **MCP2515**, và biên dịch chạy ứng dụng **Qt 6.4+** kết nối với ECU **Arduino Mega 2560 + MCP2515** (`arduino_cluster/`).
 
 ---
 

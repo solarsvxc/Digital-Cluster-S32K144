@@ -1,52 +1,65 @@
 #include "can_protocol.h"
 #include <string.h>
 
-uint8_t CanProto_ClassifyTireStatus( uint8_t pressure_x2 )
+static uint8_t encode_tpms_wheel_status( uint8_t p_x2 )
 {
-    if( ( pressure_x2 < P1_TPMS_CRIT_LOW_X2 ) || ( pressure_x2 > P1_TPMS_CRIT_HIGH_X2 ) )
+    if( ( p_x2 < P1_TPMS_CRIT_LOW_X2 ) || ( p_x2 > P1_TPMS_CRIT_HIGH_X2 ) )
     {
-        return ( uint8_t ) TPMS_STATUS_CRITICAL;
+        return 2U; /* Critical */
     }
-    if( ( pressure_x2 < P1_TPMS_WARN_LOW_X2 ) || ( pressure_x2 > P1_TPMS_WARN_HIGH_X2 ) )
+    if( ( p_x2 < P1_TPMS_WARN_LOW_X2 ) || ( p_x2 > P1_TPMS_WARN_HIGH_X2 ) )
     {
-        return ( uint8_t ) TPMS_STATUS_WARNING;
+        return 1U; /* Warning */
     }
-    return ( uint8_t ) TPMS_STATUS_NORMAL;
+    return 0U; /* Normal */
 }
 
-void CanProto_PackPowertrain0x100( const VehicleState_t *snap,
+void CanProtocol_EncodePowertrain( const VehicleState_t *snap,
                                    uint8_t               alive_counter,
                                    uint8_t               out_data[8] )
 {
-    int32_t coolant_off;
+    int16_t coolant_encoded;
+    uint8_t gear_bits;
 
     if( ( snap == NULL ) || ( out_data == NULL ) )
     {
         return;
     }
 
-    coolant_off = ( int32_t ) snap->coolant_temp_c + COOLANT_CAN_OFFSET;
-    if( coolant_off < 0 )
-    {
-        coolant_off = 0;
-    }
-    else if( coolant_off > 255 )
-    {
-        coolant_off = 255;
-    }
+    memset( out_data, 0, 8U );
 
+    /* Byte 0..1: speed_x10 (uint16 LE) */
     out_data[0] = ( uint8_t ) ( snap->speed_x10 & 0xFFU );
     out_data[1] = ( uint8_t ) ( ( snap->speed_x10 >> 8U ) & 0xFFU );
+
+    /* Byte 2..3: rpm (uint16 LE) */
     out_data[2] = ( uint8_t ) ( snap->rpm & 0xFFU );
     out_data[3] = ( uint8_t ) ( ( snap->rpm >> 8U ) & 0xFFU );
-    out_data[4] = ( uint8_t ) coolant_off;
-    out_data[5] = ( snap->fuel_pct > FUEL_PCT_MAX ) ? FUEL_PCT_MAX : snap->fuel_pct;
+
+    /* Byte 4: coolant_temp_c + 40 offset */
+    coolant_encoded = ( int16_t ) ( snap->coolant_temp_c + 40 );
+    if( coolant_encoded < 0 )
+    {
+        coolant_encoded = 0;
+    }
+    else if( coolant_encoded > 255 )
+    {
+        coolant_encoded = 255;
+    }
+    out_data[4] = ( uint8_t ) coolant_encoded;
+
+    /* Byte 5: fuel_pct (0..100) */
+    out_data[5] = ( snap->fuel_pct > 100U ) ? 100U : snap->fuel_pct;
+
+    /* Byte 6: battery_x10 (0.1 V) */
     out_data[6] = snap->battery_x10;
-    out_data[7] = ( uint8_t ) ( ( ( alive_counter & 0x0FU ) << 4U ) |
-                                ( ( uint8_t ) snap->gear & 0x03U ) );
+
+    /* Byte 7: bits [1:0] = gear, bits [7:4] = alive_counter */
+    gear_bits   = ( uint8_t ) ( ( ( uint8_t ) snap->gear ) & 0x03U );
+    out_data[7] = ( uint8_t ) ( gear_bits | ( ( alive_counter & 0x0FU ) << 4U ) );
 }
 
-void CanProto_PackTelltales0x101( const VehicleState_t *snap,
+void CanProtocol_EncodeTelltales( const VehicleState_t *snap,
                                   uint8_t               out_data[8] )
 {
     uint8_t flags = 0U;
@@ -56,24 +69,22 @@ void CanProto_PackTelltales0x101( const VehicleState_t *snap,
         return;
     }
 
-    if( snap->turn_left )       { flags |= ( 1U << 0U ); }
-    if( snap->turn_right )      { flags |= ( 1U << 1U ); }
-    if( snap->hazard_light )    { flags |= ( 1U << 2U ); }
-    if( snap->parking_brake )   { flags |= ( 1U << 3U ); }
-    if( snap->seat_belt_alert ) { flags |= ( 1U << 4U ); }
-    if( snap->door_alert )      { flags |= ( 1U << 5U ); }
+    memset( out_data, 0, 8U );
+
+    if( snap->turn_left )       flags |= ( uint8_t ) ( 1U << 0U );
+    if( snap->turn_right )      flags |= ( uint8_t ) ( 1U << 1U );
+    if( snap->hazard_light )    flags |= ( uint8_t ) ( 1U << 2U );
+    if( snap->parking_brake )   flags |= ( uint8_t ) ( 1U << 3U );
+    if( snap->seat_belt_alert ) flags |= ( uint8_t ) ( 1U << 4U );
+    if( snap->door_alert )      flags |= ( uint8_t ) ( 1U << 5U );
 
     out_data[0] = flags;
     out_data[1] = ( uint8_t ) ( snap->doors_mask & 0x0FU );
-    out_data[2] = ( uint8_t ) ( snap->alert_mask & 0x7FU );
-    out_data[3] = ( uint8_t ) ( snap->ack_mask & 0x7FU );
-    out_data[4] = 0x00U;
-    out_data[5] = 0x00U;
-    out_data[6] = 0x00U;
-    out_data[7] = 0x00U;
+    out_data[2] = ( uint8_t ) ( snap->alert_mask & P1_ALL_MASK );
+    out_data[3] = ( uint8_t ) ( snap->ack_mask & P1_ALL_MASK );
 }
 
-void CanProto_PackTpms0x102( const VehicleState_t *snap,
+void CanProtocol_EncodeTpms( const VehicleState_t *snap,
                              uint8_t               out_data[8] )
 {
     uint8_t st_fl;
@@ -86,33 +97,33 @@ void CanProto_PackTpms0x102( const VehicleState_t *snap,
         return;
     }
 
-    st_fl = CanProto_ClassifyTireStatus( snap->tpms_fl_x2 );
-    st_fr = CanProto_ClassifyTireStatus( snap->tpms_fr_x2 );
-    st_rl = CanProto_ClassifyTireStatus( snap->tpms_rl_x2 );
-    st_rr = CanProto_ClassifyTireStatus( snap->tpms_rr_x2 );
+    memset( out_data, 0, 8U );
 
     out_data[0] = snap->tpms_fl_x2;
     out_data[1] = snap->tpms_fr_x2;
     out_data[2] = snap->tpms_rl_x2;
     out_data[3] = snap->tpms_rr_x2;
-    out_data[4] = ( uint8_t ) ( ( st_fl << 0U ) |
-                                ( st_fr << 2U ) |
-                                ( st_rl << 4U ) |
-                                ( st_rr << 6U ) );
-    out_data[5] = 0x00U;
-    out_data[6] = 0x00U;
-    out_data[7] = 0x00U;
+
+    st_fl = encode_tpms_wheel_status( snap->tpms_fl_x2 );
+    st_fr = encode_tpms_wheel_status( snap->tpms_fr_x2 );
+    st_rl = encode_tpms_wheel_status( snap->tpms_rl_x2 );
+    st_rr = encode_tpms_wheel_status( snap->tpms_rr_x2 );
+
+    out_data[4] = ( uint8_t ) ( ( st_fl & 0x03U ) |
+                                ( ( st_fr & 0x03U ) << 2U ) |
+                                ( ( st_rl & 0x03U ) << 4U ) |
+                                ( ( st_rr & 0x03U ) << 6U ) );
 }
 
-bool CanProto_ParseClusterCmd0x200( uint32_t         can_id,
-                                    uint8_t          dlc,
-                                    const uint8_t   *data,
-                                    CanClusterCmd_t *out_cmd )
+bool CanProtocol_DecodeCommand( uint32_t       can_id,
+                                const uint8_t *data,
+                                uint8_t        dlc,
+                                CanCommand_t  *out_cmd )
 {
     uint16_t raw_rate;
     uint8_t  field_id;
 
-    if( ( can_id != CAN_ID_CLUSTER_CMD ) || ( data == NULL ) || ( out_cmd == NULL ) || ( dlc < 1U ) )
+    if( ( data == NULL ) || ( out_cmd == NULL ) || ( can_id != CAN_ID_HMI_CMD ) || ( dlc < 1U ) )
     {
         return false;
     }
@@ -126,8 +137,8 @@ bool CanProto_ParseClusterCmd0x200( uint32_t         can_id,
             {
                 return false;
             }
-            out_cmd->type         = CAN_CMD_ACK_ALERT;
-            out_cmd->ack_req_mask = data[1];
+            out_cmd->type     = CAN_CMD_ACK_ALERT;
+            out_cmd->ack_mask = ( uint8_t ) ( data[1] & P1_ALL_MASK );
             return true;
 
         case ( uint8_t ) CAN_CMD_SET_RATE:
